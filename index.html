@@ -97,7 +97,51 @@
   ]
 }
 </script>
-<script>document.documentElement.classList.add("js");</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "The Collection — Kayson Global Craft",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "item": { "@type": "Product", "name": "Superfine Plain Shawl, Chinar Red", "category": "Shawls", "image": "https://algora25007.github.io/KGC-India/p_shawl_red.webp", "description": "Featherlight superfine wool with a soft hand-twisted fringe. 40×80 in, plain weave, 12+ shades.", "brand": { "@type": "Brand", "name": "Kayson Global Craft" } } },
+    { "@type": "ListItem", "position": 2, "item": { "@type": "Product", "name": "Superfine Plain Shawls, Assorted", "category": "Shawls", "image": "https://algora25007.github.io/KGC-India/stack.webp", "description": "A clean canvas for embroidery, printing or wearing as is. 40×80 in, bulk packs, custom dye.", "brand": { "@type": "Brand", "name": "Kayson Global Craft" } } },
+    { "@type": "ListItem", "position": 3, "item": { "@type": "Product", "name": "Superfine Fringed Stoles", "category": "Stoles", "image": "https://algora25007.github.io/KGC-India/p_stoles_rolled.webp", "description": "Solid-colour stoles in house shades, made for boutiques and labels. 28×80 in, fringed, private label.", "brand": { "@type": "Brand", "name": "Kayson Global Craft" } } },
+    { "@type": "ListItem", "position": 4, "item": { "@type": "Product", "name": "Signature Stole, Camel", "category": "Stoles", "image": "https://algora25007.github.io/KGC-India/model.webp", "description": "The everyday luxury: warm, light and easy to drape. 28×80 in, camel, gift-ready.", "brand": { "@type": "Brand", "name": "Kayson Global Craft" } } },
+    { "@type": "ListItem", "position": 5, "item": { "@type": "Product", "name": "Dress-Material Fabric", "category": "Dress Material", "image": "https://algora25007.github.io/KGC-India/p_fabric_table.webp", "description": "Fine wool yardage for kurtas, coats, suits and couture. By metre or roll, soft fall, custom shades.", "brand": { "@type": "Brand", "name": "Kayson Global Craft" } } },
+    { "@type": "ListItem", "position": 6, "item": { "@type": "Product", "name": "Wool Fabric Rolls", "category": "Dress Material", "image": "https://algora25007.github.io/KGC-India/fabric.webp", "description": "Consistent rolls for designers and exporters. Roll lengths, export packing, samples.", "brand": { "@type": "Brand", "name": "Kayson Global Craft" } } }
+  ]
+}
+</script>
+<script>
+/* Progressive reveal: content is hidden for animation only once this runs and IntersectionObserver exists. */
+(function () {
+  var d = document.documentElement;
+  try {
+    if (!("IntersectionObserver" in window)) return;
+    var mm = function (q) { return window.matchMedia && window.matchMedia(q).matches; };
+    var mobile = mm("(max-width: 900px)") || mm("(hover: none)");
+    var reduce = mm("(prefers-reduced-motion: reduce)");
+    d.classList.add("js");
+    if (mobile) d.classList.add("is-mobile");
+    var seen = false;
+    try { seen = sessionStorage.getItem("kgc-intro") === "1"; sessionStorage.setItem("kgc-intro", "1"); } catch (e) {}
+    if (mobile || seen || reduce) d.classList.add("no-loader");
+    var done = function () {
+      try {
+        if (!document.body) return;
+        document.body.classList.add("is-loaded");
+        var els = document.querySelectorAll(".fade, .wipe, [data-split], .orn");
+        for (var i = 0; i < els.length; i++) els[i].classList.add("in");
+        var ld = document.getElementById("loader");
+        if (ld) { ld.classList.add("out"); ld.classList.add("done"); }
+      } catch (e) { d.classList.remove("js"); }
+    };
+    window.__kgcRevealAll = done;
+    document.addEventListener("DOMContentLoaded", function () { setTimeout(done, 2500); });
+    window.addEventListener("load", done);
+  } catch (e) { d.classList.remove("js"); }
+})();
+</script>
 <style>
 :root{
   --navy:#0E1726;--ink:#0A111D;--ivory:#F4EEE2;--ivory-2:#ECE4D4;--gold:#D4B278;--gold-deep:#8A6A35;--red:#9E2B25;--walnut:#5A3E2B;
@@ -107,6 +151,7 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html,body{overflow-x:hidden;max-width:100%}
 html.smooth{scroll-behavior:auto}
 body{margin:0;background:var(--ivory);color:var(--navy);font:300 17px/1.7 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
 .coll h2 em,.trade h2 em{color:var(--gold)}
@@ -137,16 +182,17 @@ p{margin:0 0 1.1em}
 .dark{background:var(--navy);color:var(--ivory)}
 
 /* grain + progress */
-.grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:150;opacity:.07;mix-blend-mode:overlay;
+.grain{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:150;opacity:.07;mix-blend-mode:overlay;background-size:160px 160px;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   animation:grain 1.2s steps(6) infinite}
-@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-4%)}60%{transform:translate(-4%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+@keyframes grain{0%{background-position:0 0}20%{background-position:-40px 30px}40%{background-position:30px -60px}60%{background-position:-60px -20px}80%{background-position:45px 45px}100%{background-position:0 0}}
 .progress{position:fixed;top:0;left:0;height:1px;width:100%;background:var(--gold);transform-origin:0 50%;transform:scaleX(0);z-index:120}
 
 /* preloader */
 .loader{display:none}
 .js .loader.out{background:transparent}
-.js .loader{background:var(--navy);display:grid;position:fixed;inset:0;z-index:180;place-items:center;pointer-events:auto;animation:loaderFailsafe 0s 5s forwards}
+.js .loader{background:var(--navy);display:grid;position:fixed;inset:0;z-index:180;place-items:center;pointer-events:auto;animation:loaderFailsafe 0s 1.2s forwards}
+.no-loader .loader,.js.no-loader .loader{display:none!important}
 @keyframes loaderFailsafe{to{visibility:hidden;pointer-events:none}}
 .loader__panel{position:absolute;left:0;right:0;height:50.5%;background:var(--navy);transition:transform 1s var(--ease-io)}
 .loader__panel--t{top:0}.loader__panel--b{bottom:0;background:var(--ink)}
@@ -193,7 +239,7 @@ p{margin:0 0 1.1em}
 .tlink:hover .arr{transform:translateX(6px)}
 
 /* nav */
-.nav{position:fixed;top:0;left:0;right:0;z-index:100;color:var(--ivory);background:linear-gradient(180deg,rgba(10,17,29,.55),rgba(10,17,29,0));transition:background .6s var(--ease),padding .6s var(--ease),border-color .6s;border-bottom:1px solid transparent}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;color:var(--ivory);background-color:rgba(14,23,38,.94);transition:background .6s var(--ease),padding .6s var(--ease),border-color .6s;border-bottom:1px solid transparent}
 .nav__in{display:flex;align-items:center;justify-content:space-between;gap:24px;height:96px;transition:height .6s var(--ease)}
 .nav.scrolled{background:rgba(14,23,38,.72);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border-bottom-color:rgba(212,178,120,.18)}
 .nav.scrolled .nav__in{height:70px}
@@ -224,7 +270,7 @@ p{margin:0 0 1.1em}
 @media (max-width:1080px){.nav__links,.nav .btn{display:none}.burger{display:block}}
 
 /* hero */
-.hero{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;background:var(--ink);color:var(--ivory)}
+.hero{position:relative;display:flex;align-items:flex-end;min-height:560px;min-height:max(560px,100vh);min-height:max(560px,100svh);overflow:hidden;background:var(--ink);color:var(--ivory)}
 .hero__media{position:absolute;inset:-8% 0 -8% 0;will-change:transform}
 .hero__media img{width:100%;height:100%;object-fit:cover;object-position:50% 55%;animation:kenburns 26s ease-in-out infinite alternate;transform-origin:60% 50%}
 @keyframes kenburns{from{transform:scale(1.04)}to{transform:scale(1.16) translate(-1.5%,-1%)}}
@@ -238,19 +284,30 @@ p{margin:0 0 1.1em}
 .mist i:nth-child(2){top:58%;opacity:.35;animation-duration:90s;animation-direction:reverse}
 @keyframes mist{from{transform:translateX(0)}to{transform:translateX(25%)}}
 .leaves{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.hero__copy{position:absolute;left:0;right:0;bottom:0;padding-bottom:clamp(56px,10vh,110px)}
+.hero__copy{position:relative;z-index:2;width:100%;padding-top:136px;padding-bottom:clamp(40px,8vh,96px)}
 .hero__grid{display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px;align-items:end}
 .hero .eyebrow{grid-column:1/-1;color:var(--gold);margin-bottom:28px;display:flex;align-items:center;gap:18px}
 .hero .eyebrow::before{content:"";width:48px;height:1px;background:var(--gold)}
-.hero h1{grid-column:1/11;font-size:clamp(50px,9.4vw,164px);line-height:.94;letter-spacing:-.02em}
-.hero h1 .line{display:block;overflow:hidden;padding:.04em 0 .1em}
-.hero h1 .line:nth-child(2){font-style:italic;color:var(--gold);padding-left:clamp(0px,8vw,160px)}
+.hero .eyebrow{margin-bottom:22px}
+.hero h1{grid-column:1/10;font-size:clamp(44px,7.2vw,128px);line-height:.98;letter-spacing:-.02em}
+.hero h1 .line{display:block;overflow:hidden;padding:.02em 0 .06em}
+.hero h1 .line:nth-child(2){font-style:italic;color:var(--gold);padding-left:clamp(0px,5vw,96px)}
 .hero h1 .ch{display:inline-block;will-change:transform}
 .js .hero h1 .ch{transform:translateY(115%)}
 .is-loaded .hero h1 .ch{transform:none;transition:transform 1.3s var(--ease)}
-.hero__side{grid-column:8/13;margin-top:32px}
-.hero__sub{font-size:clamp(16px,1.25vw,19px);color:var(--muted-d);max-width:30em}
-.hero__ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.hero__side{grid-column:1/7;margin-top:24px}
+.hero__sub{font-size:clamp(16px,1.2vw,19px);color:var(--muted-d);max-width:30em;margin:0}
+.hero__ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:24px}
+@media (max-width:900px){
+  .nav__in{height:72px}
+  .hero__copy{padding-top:112px;padding-bottom:32px}
+  .hero h1{font-size:clamp(44px,12vw,52px);line-height:.98}
+  .hero h1 .line:nth-child(2){padding-left:0}
+  .hero .eyebrow{margin-bottom:16px;letter-spacing:.22em}
+  .hero__sub{font-size:16px;line-height:1.6}
+  .hero__ctas{flex-direction:column;align-items:stretch;gap:10px;margin-top:20px}
+  .hero__ctas .btn{width:100%;min-height:50px;padding:0 16px}
+}
 .js .hero__fade{opacity:0;transform:translateY(24px)}
 .is-loaded .hero__fade{opacity:1;transform:none;transition:opacity 1.2s var(--ease) 1s,transform 1.2s var(--ease) 1s}
 .cue{position:absolute;right:var(--g);bottom:40px;display:flex;flex-direction:column;align-items:center;gap:14px;font:400 12px/1 var(--sans);letter-spacing:.34em;text-transform:uppercase;writing-mode:vertical-rl;color:var(--muted-d)}
@@ -268,6 +325,18 @@ p{margin:0 0 1.1em}
 .js .wipe img{transform:scale(1.18);transition:transform 2s var(--ease)}
 .js .wipe.in{clip-path:inset(0)}
 .js .wipe.in img{transform:scale(1)}
+/* phones, tablets and touch: short opacity fades only, nothing masked or pinned */
+.is-mobile .grain{display:none}
+@media (max-width:900px),(hover:none){
+  .grain,.cursor,.cursor-ring,.loader{display:none!important}
+  .js .fade{transform:none;transition:opacity .6s ease}
+  .js .wipe{clip-path:none!important;transition:none}
+  .js .wipe img{transform:none!important;transition:none}
+  .js [data-split] .w>span{transform:none!important}
+  .js .hero h1 .ch{transform:none!important}
+  .js .hero__fade{opacity:1;transform:none}
+  .hero__media{inset:0}
+}
 /* marquee */
 .marquee{padding:clamp(40px,6vw,80px) 0;overflow:hidden;border-bottom:1px solid var(--line-l)}
 .marquee__track{display:flex;width:max-content;animation:marq 48s linear infinite}
@@ -316,9 +385,8 @@ p{margin:0 0 1.1em}
 .coll__intro .eyebrow{color:var(--gold);margin-bottom:28px}
 .coll__intro h2{max-width:9em}
 .coll__intro p{color:var(--muted-d);max-width:26em;margin-top:32px}
-.panel{display:grid;gap:28px}
-.panel .frame{aspect-ratio:4/3;background:#13203a}
-.panel .frame img{position:absolute;inset:0;width:118%;max-width:none;left:-9%;will-change:transform}
+.panel{display:block;border-top:1px solid var(--line-d);padding-top:32px}
+.panel .tlink+.tlink{margin-left:28px}
 .panel__num{font:300 clamp(64px,8vw,120px)/.8 var(--serif);color:var(--gold);opacity:.85}
 .panel h3{font-size:clamp(34px,3.4vw,56px);margin:16px 0 18px}
 .panel h3 em{color:var(--gold)}
@@ -332,13 +400,115 @@ p{margin:0 0 1.1em}
   .coll.is-pinned .coll__pin{position:sticky;top:0;height:100vh;overflow:hidden}
   .coll.is-pinned .coll__track{flex-direction:row;align-items:center;height:100%;padding:0 var(--g);gap:8vw;width:max-content;will-change:transform}
   .coll.is-pinned .coll__intro{width:30vw;flex:none}
-  .coll.is-pinned .panel{width:min(62vw,980px);flex:none;grid-template-columns:1.25fr 1fr;align-items:end;gap:44px}
-  .coll.is-pinned .panel .frame{aspect-ratio:4/5;height:min(70vh,640px);width:auto}
+  .coll.is-pinned .panel{width:min(40vw,600px);flex:none}
   .coll.is-pinned .coll__bar{display:block;position:absolute;left:var(--g);right:var(--g);bottom:44px;height:1px;background:var(--line-d)}
   .coll__bar i{position:absolute;inset:0;background:var(--gold);transform-origin:0 50%;transform:scaleX(0)}
-  .coll:not(.is-pinned) .panel{grid-template-columns:1.2fr 1fr;align-items:end;gap:56px}
-  .coll:not(.is-pinned) .panel:nth-child(odd){grid-template-columns:1fr 1.2fr}
-  .coll:not(.is-pinned) .panel:nth-child(odd) .frame{order:2}
+  .coll:not(.is-pinned) .coll__track{display:grid;grid-template-columns:repeat(3,1fr);gap:56px 40px;max-width:var(--max);margin:0 auto}
+  .coll:not(.is-pinned) .coll__intro{grid-column:1/-1}
+}
+@media (max-width:900px),(hover:none){.coll.is-pinned .coll__pin{position:relative;height:auto}}
+
+/* the collection: product grid */
+.shop{position:relative;padding:clamp(90px,11vw,170px) 0 0}
+.shop__head{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:end;margin-bottom:clamp(32px,4.5vw,60px)}
+.shop__head .eyebrow{grid-column:1/-1;color:var(--walnut);margin:0}
+.shop__head h2{grid-column:1/8}
+.shop__head p{grid-column:9/13;color:var(--muted-l);margin:0}
+@media (max-width:1024px){.shop__head h2,.shop__head p{grid-column:1/-1}}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 clamp(28px,4vw,48px)}
+.filters[hidden]{display:none}
+.fpill{flex:none;min-height:44px;padding:0 22px;border:1px solid var(--line-l);border-radius:999px;background:transparent;font:400 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;cursor:pointer;white-space:nowrap;transition:background .4s var(--ease),color .4s var(--ease),border-color .4s}
+.fpill:hover{border-color:var(--navy)}
+.fpill[aria-pressed="true"]{background:var(--navy);color:var(--ivory);border-color:var(--navy)}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.4vw,36px);list-style:none;margin:0;padding:0;perspective:1400px}
+.pcell{display:flex;min-width:0}
+.pcell.is-out{display:none}
+.js .pcell.fade{transition-delay:calc(var(--i,0) * 90ms)}
+.pcard{position:relative;display:flex;flex-direction:column;flex:1;min-width:0;background:var(--ivory-2);border-radius:2px;transform-style:preserve-3d;transition:transform .7s var(--ease),box-shadow .7s var(--ease)}
+.pcard.is-tilting{transition:transform .12s linear,box-shadow .7s var(--ease)}
+.pcard:hover,.pcard:focus-within{box-shadow:0 34px 50px -34px rgba(10,17,29,.45)}
+/* thin gold border that draws itself around the card */
+.pcard::before,.pcard::after{content:"";position:absolute;width:0;height:0;border:1px solid transparent;border-radius:2px;pointer-events:none;z-index:4}
+.pcard::before{top:0;left:0}
+.pcard::after{bottom:0;right:0}
+.pcard:hover::before,.pcard:focus-within::before{width:100%;height:100%;border-top-color:var(--gold-deep);border-right-color:var(--gold-deep);transition:width .22s ease-out,height .22s ease-out .22s}
+.pcard:hover::after,.pcard:focus-within::after{width:100%;height:100%;border-bottom-color:var(--gold-deep);border-left-color:var(--gold-deep);transition:border-color 0s .44s,width .22s ease-out .44s,height .22s ease-out .66s}
+.pcard__media{position:relative;display:block;width:100%;aspect-ratio:4/5;overflow:hidden;margin:0;padding:0;border:0;border-radius:2px 2px 0 0;background:#E3D9C6;cursor:zoom-in}
+.pcard__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.pcard:hover .pcard__media img,.pcard__media:focus-visible img{transform:scale(1.06)}
+.pcard__media:focus-visible{outline-offset:-3px}
+.pcard__sheen{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 32%,rgba(244,226,180,.05) 42%,rgba(244,226,180,.42) 50%,rgba(212,178,120,.06) 58%,transparent 68%);transform:translateX(-120%);mix-blend-mode:screen}
+@media (hover:hover) and (pointer:fine){.pcard:hover .pcard__sheen{transform:translateX(120%);transition:transform 1.3s var(--ease)}}
+.pcard__view{position:absolute;right:14px;bottom:14px;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:rgba(14,23,38,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--ivory);font:400 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;transition:background .4s,color .4s}
+.pcard:hover .pcard__view{background:var(--gold);color:var(--ink)}
+.pcard__body{display:flex;flex-direction:column;flex:1;padding:24px clamp(18px,1.8vw,26px) 24px}
+.pcard__cat{font:400 12px/1.4 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--walnut);margin:0 0 10px}
+.pcard h3{font-size:clamp(26px,2.1vw,34px);line-height:1.08;margin:0 0 10px}
+.pcard h3 em{color:var(--red)}
+.pcard__desc{font-size:15px;line-height:1.6;color:var(--muted-l);margin:0 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0 0 22px;padding:0}
+.chips li{font:400 12px/1 var(--sans);letter-spacing:.06em;padding:8px 12px;border:1px solid var(--line-l);border-radius:999px;white-space:nowrap}
+@media (hover:hover) and (pointer:fine){
+  .pcard .chips{transform:translateY(8px);transition:transform .6s var(--ease)}
+  .pcard:hover .chips,.pcard:focus-within .chips{transform:none}
+}
+.pcard__acts{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px}
+.pcard__acts .btn{min-height:48px;padding:0 20px;letter-spacing:.16em}
+.pcard__acts .tlink{min-height:44px;padding:12px 0;letter-spacing:.16em}
+.shop__hint{display:none;font:400 12px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--muted-l);margin:18px 0 0}
+@media (max-width:1024px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){
+  .filters{flex-wrap:nowrap;overflow-x:auto;margin-left:calc(-1 * var(--g));margin-right:calc(-1 * var(--g));padding:2px var(--g) 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .filters::-webkit-scrollbar{display:none}
+  .pgrid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:84%;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1 * var(--g));padding:4px var(--g) 18px;scroll-padding:0 var(--g);scrollbar-width:none;overscroll-behavior-x:contain;perspective:none}
+  .pgrid::-webkit-scrollbar{display:none}
+  .pcell{scroll-snap-align:start}
+  .shop__hint{display:block}
+  .pcard__acts .btn{width:100%}
+}
+
+/* texture strip */
+.texture{margin-top:clamp(80px,10vw,150px);display:grid;grid-template-columns:1fr 1fr;min-height:clamp(440px,64vh,680px)}
+.texture__media{position:relative;overflow:hidden;min-height:320px;background:#2a2014}
+.texture__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.texture__text{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(56px,7vw,120px) var(--g)}
+.texture__text .eyebrow{color:var(--gold);margin-bottom:24px}
+.texture__text h2{font-size:clamp(42px,5vw,84px);margin-bottom:28px}
+.texture__text p{color:var(--muted-d);max-width:28em;margin-bottom:36px}
+@media (max-width:900px){.texture{grid-template-columns:1fr}.texture__media{min-height:0;aspect-ratio:4/3}}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:190;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,72px);padding:clamp(72px,9vh,104px) clamp(84px,8vw,140px);background:rgba(10,17,29,.96);color:var(--ivory);opacity:0;transition:opacity .45s var(--ease);overscroll-behavior:contain}
+.lb[hidden]{display:none}
+.lb.is-open{opacity:1}
+.lb__fig{position:relative;margin:0;height:min(calc(100vh - 180px),860px);display:flex;align-items:center;justify-content:center}
+.lb__fig img{width:100%;height:100%;object-fit:contain}
+.lb__fig,.lb__info{opacity:0;transform:translateY(14px) scale(.985);transition:opacity .5s var(--ease),transform .7s var(--ease)}
+.lb__info{transition-delay:.06s}
+.lb.is-in .lb__fig,.lb.is-in .lb__info{opacity:1;transform:none}
+.lb__count{font:400 12px/1 var(--sans);letter-spacing:.3em;color:var(--gold);margin:0 0 26px}
+.lb__info .pcard__cat{color:var(--gold)}
+.lb__info h3{font-size:clamp(34px,3.6vw,60px);line-height:1.04;margin:0 0 16px}
+.lb__info h3 em{color:var(--gold)}
+.lb__info .lb__desc{color:var(--muted-d);max-width:26em;margin:0 0 22px}
+.lb .chips{margin-bottom:30px}
+.lb .chips li{border-color:var(--line-d);color:var(--ivory)}
+.lb__btn{position:absolute;z-index:2;width:52px;height:52px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line-d);background:rgba(14,23,38,.6);color:var(--ivory);font:300 22px/1 var(--sans);cursor:pointer;transition:background .4s,color .4s,border-color .4s}
+.lb__btn:hover{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.lb__close{top:clamp(16px,3vh,28px);right:clamp(16px,3vw,32px)}
+.lb__prev,.lb__next{top:50%;margin-top:-26px}
+.lb__prev{left:clamp(16px,2.4vw,36px)}
+.lb__next{right:clamp(16px,2.4vw,36px)}
+.lb-open{overflow:hidden}
+@media (max-width:900px){
+  .lb{grid-template-columns:minmax(0,1fr);align-content:start;align-items:start;gap:20px;overflow-y:auto;padding:76px 20px 100px}
+  .lb__fig{height:auto}
+  .lb__fig img{height:auto;max-height:56vh;max-height:56svh}
+  .lb__count{margin-bottom:16px}
+  .lb__prev,.lb__next{position:fixed;top:auto;bottom:20px;margin:0}
+  .lb__prev{left:20px}.lb__next{right:20px}
+  .lb__close{position:fixed}
+  .lb .btn{width:100%}
 }
 
 /* colours */
@@ -489,7 +659,7 @@ p{margin:0 0 1.1em}
 
 /* floating whatsapp */
 .wa{position:fixed;right:clamp(16px,2.4vw,32px);bottom:clamp(16px,2.4vw,32px);z-index:90;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;color:var(--gold);border:1px solid var(--gold);background:rgba(14,23,38,.6);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);opacity:0;transform:translateY(20px) scale(.9);pointer-events:none;transition:opacity .6s var(--ease),transform .6s var(--ease),background .4s,color .4s}
-.wa.show{opacity:1;transform:none;pointer-events:auto}
+.wa.show,html:not(.js) .wa{opacity:1;transform:none;pointer-events:auto}
 .wa:hover{background:var(--gold);color:var(--ink)}
 .wa svg{width:24px;height:24px}
 .wa::before{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid rgba(212,178,120,.35);animation:waPulse 3.2s var(--ease) infinite}
@@ -513,7 +683,7 @@ p{margin:0 0 1.1em}
   <div class="loader__core">
     <div class="loader__emblem">
       <svg viewBox="0 0 148 148"><circle cx="74" cy="74" r="70" /></svg>
-      <img src="kgc-mark-256.png" alt="" width="256" height="277" />
+      <img src="kgc-mark-256.png" alt="" width="256" height="277" loading="lazy" decoding="async" />
     </div>
     <span class="loader__count" id="loaderCount">000</span>
   </div>
@@ -528,11 +698,12 @@ p{margin:0 0 1.1em}
 <header class="nav" id="nav">
   <div class="wrap nav__in">
     <a class="brand" href="#top" aria-label="Kayson Global Craft, back to top">
-      <img src="kgc-mark-256.png" alt="Kayson Global Craft chinar leaf emblem" width="256" height="277" />
+      <img src="kgc-mark-256.png" alt="Kayson Global Craft chinar leaf emblem" width="256" height="277" loading="lazy" decoding="async" />
       <span>Kayson Global Craft</span>
     </a>
     <nav aria-label="Primary">
       <ul class="nav__links">
+        <li><a href="#shop">Products</a></li>
         <li><a href="#house">The House</a></li>
         <li><a href="#collections">Collections</a></li>
         <li><a href="#colours">Colours</a></li>
@@ -548,6 +719,7 @@ p{margin:0 0 1.1em}
 
 <div class="menu" id="menu" aria-label="Menu">
   <ol>
+    <li><a href="#shop">Products</a></li>
     <li><a href="#house">The House</a></li>
     <li><a href="#collections">Collections</a></li>
     <li><a href="#colours">Colours</a></li>
@@ -590,6 +762,168 @@ p{margin:0 0 1.1em}
     <div class="marquee__track">
       <span>Superfine Wool <b>·</b> Shawls <b>·</b> Stoles <b>·</b> Dress Material <b>·</b> Made in Kashmir <b>·</b> Export Quality <b>·</b></span>
       <span aria-hidden="true">Superfine Wool <b>·</b> Shawls <b>·</b> Stoles <b>·</b> Dress Material <b>·</b> Made in Kashmir <b>·</b> Export Quality <b>·</b></span>
+    </div>
+  </div>
+
+  <section class="shop" id="shop" aria-labelledby="shop-title">
+    <div class="wrap">
+      <div class="shop__head">
+        <p class="eyebrow fade">Shawls · Stoles · Dress Material</p>
+        <h2 id="shop-title" data-split>The <em>Collection</em></h2>
+        <p class="fade">Plain superfine Kashmiri wool, made to your colour, size and quantity.</p>
+      </div>
+
+      <div class="filters" id="filters" role="toolbar" aria-label="Filter products" hidden>
+        <button class="fpill" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="fpill" type="button" data-filter="shawls" aria-pressed="false">Shawls</button>
+        <button class="fpill" type="button" data-filter="stoles" aria-pressed="false">Stoles</button>
+        <button class="fpill" type="button" data-filter="dress" aria-pressed="false">Dress Material</button>
+      </div>
+
+      <ul class="pgrid" id="pgrid" aria-live="polite">
+        <li class="pcell fade" data-cat="shawls" style="--i:0">
+          <article class="pcard" id="p-chinar-red" data-name="Superfine Plain Shawl, Chinar Red">
+            <button class="pcard__media" type="button" aria-label="View Superfine Plain Shawl, Chinar Red larger">
+              <img src="p_shawl_red.webp" alt="A chinar-red superfine wool shawl draped over a walnut chair" width="1000" height="1241" loading="lazy" decoding="async" />
+              <span class="pcard__sheen" aria-hidden="true"></span>
+              <span class="pcard__view" aria-hidden="true">View +</span>
+            </button>
+            <div class="pcard__body">
+              <p class="pcard__cat">Shawls</p>
+              <h3>Superfine Plain Shawl, <em>Chinar Red</em></h3>
+              <p class="pcard__desc">Featherlight superfine wool with a soft hand-twisted fringe.</p>
+              <ul class="chips"><li>40×80 in</li><li>Plain weave</li><li>12+ shades</li></ul>
+              <div class="pcard__acts">
+                <a class="btn btn--navy" href="https://wa.me/919419176883?text=Hello%20KGC%2C%20I%27m%20interested%20in%20Superfine%20Plain%20Shawl%2C%20Chinar%20Red.%20Please%20share%20price%20and%20MOQ." target="_blank" rel="noopener">Enquire on WhatsApp</a>
+                <a class="tlink" href="#enquiry" data-product="Superfine Plain Shawl, Chinar Red">Add to enquiry <span class="arr" aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </article>
+        </li>
+        <li class="pcell fade" data-cat="shawls" style="--i:1">
+          <article class="pcard" id="p-shawls-assorted" data-name="Superfine Plain Shawls, Assorted">
+            <button class="pcard__media" type="button" aria-label="View Superfine Plain Shawls, Assorted larger">
+              <img src="stack.webp" alt="A stack of plain superfine Kashmiri wool shawls folded in solid colours" width="1408" height="768" loading="lazy" decoding="async" />
+              <span class="pcard__sheen" aria-hidden="true"></span>
+              <span class="pcard__view" aria-hidden="true">View +</span>
+            </button>
+            <div class="pcard__body">
+              <p class="pcard__cat">Shawls</p>
+              <h3>Superfine Plain Shawls, <em>Assorted</em></h3>
+              <p class="pcard__desc">A clean canvas for embroidery, printing or wearing as is.</p>
+              <ul class="chips"><li>40×80 in</li><li>Bulk packs</li><li>Custom dye</li></ul>
+              <div class="pcard__acts">
+                <a class="btn btn--navy" href="https://wa.me/919419176883?text=Hello%20KGC%2C%20I%27m%20interested%20in%20Superfine%20Plain%20Shawls%2C%20Assorted.%20Please%20share%20price%20and%20MOQ." target="_blank" rel="noopener">Enquire on WhatsApp</a>
+                <a class="tlink" href="#enquiry" data-product="Superfine Plain Shawls, Assorted">Add to enquiry <span class="arr" aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </article>
+        </li>
+        <li class="pcell fade" data-cat="stoles" style="--i:2">
+          <article class="pcard" id="p-fringed-stoles" data-name="Superfine Fringed Stoles">
+            <button class="pcard__media" type="button" aria-label="View Superfine Fringed Stoles larger">
+              <img src="p_stoles_rolled.webp" alt="Six rolled fringed wool stoles in ivory, camel, saffron, grey, navy and maroon" width="1000" height="1241" loading="lazy" decoding="async" />
+              <span class="pcard__sheen" aria-hidden="true"></span>
+              <span class="pcard__view" aria-hidden="true">View +</span>
+            </button>
+            <div class="pcard__body">
+              <p class="pcard__cat">Stoles</p>
+              <h3>Superfine <em>Fringed Stoles</em></h3>
+              <p class="pcard__desc">Solid-colour stoles in house shades, made for boutiques and labels.</p>
+              <ul class="chips"><li>28×80 in</li><li>Fringed</li><li>Private label</li></ul>
+              <div class="pcard__acts">
+                <a class="btn btn--navy" href="https://wa.me/919419176883?text=Hello%20KGC%2C%20I%27m%20interested%20in%20Superfine%20Fringed%20Stoles.%20Please%20share%20price%20and%20MOQ." target="_blank" rel="noopener">Enquire on WhatsApp</a>
+                <a class="tlink" href="#enquiry" data-product="Superfine Fringed Stoles">Add to enquiry <span class="arr" aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </article>
+        </li>
+        <li class="pcell fade" data-cat="stoles" style="--i:3">
+          <article class="pcard" id="p-signature-camel" data-name="Signature Stole, Camel">
+            <button class="pcard__media" type="button" aria-label="View Signature Stole, Camel larger">
+              <img src="model.webp" alt="A woman wearing a camel superfine wool stole in a Mughal garden in Kashmir in autumn" width="1264" height="848" loading="lazy" decoding="async" style="object-position:62% 40%" />
+              <span class="pcard__sheen" aria-hidden="true"></span>
+              <span class="pcard__view" aria-hidden="true">View +</span>
+            </button>
+            <div class="pcard__body">
+              <p class="pcard__cat">Stoles</p>
+              <h3>Signature Stole, <em>Camel</em></h3>
+              <p class="pcard__desc">The everyday luxury: warm, light and easy to drape.</p>
+              <ul class="chips"><li>28×80 in</li><li>Camel</li><li>Gift-ready</li></ul>
+              <div class="pcard__acts">
+                <a class="btn btn--navy" href="https://wa.me/919419176883?text=Hello%20KGC%2C%20I%27m%20interested%20in%20Signature%20Stole%2C%20Camel.%20Please%20share%20price%20and%20MOQ." target="_blank" rel="noopener">Enquire on WhatsApp</a>
+                <a class="tlink" href="#enquiry" data-product="Signature Stole, Camel">Add to enquiry <span class="arr" aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </article>
+        </li>
+        <li class="pcell fade" data-cat="dress" style="--i:4">
+          <article class="pcard" id="p-dress-material" data-name="Dress-Material Fabric">
+            <button class="pcard__media" type="button" aria-label="View Dress-Material Fabric larger">
+              <img src="p_fabric_table.webp" alt="Folded lengths of wool dress-material fabric on a tailor's table" width="1000" height="1241" loading="lazy" decoding="async" />
+              <span class="pcard__sheen" aria-hidden="true"></span>
+              <span class="pcard__view" aria-hidden="true">View +</span>
+            </button>
+            <div class="pcard__body">
+              <p class="pcard__cat">Dress Material</p>
+              <h3>Dress-Material <em>Fabric</em></h3>
+              <p class="pcard__desc">Fine wool yardage for kurtas, coats, suits and couture.</p>
+              <ul class="chips"><li>By metre / roll</li><li>Soft fall</li><li>Custom shades</li></ul>
+              <div class="pcard__acts">
+                <a class="btn btn--navy" href="https://wa.me/919419176883?text=Hello%20KGC%2C%20I%27m%20interested%20in%20Dress-Material%20Fabric.%20Please%20share%20price%20and%20MOQ." target="_blank" rel="noopener">Enquire on WhatsApp</a>
+                <a class="tlink" href="#enquiry" data-product="Dress-Material Fabric">Add to enquiry <span class="arr" aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </article>
+        </li>
+        <li class="pcell fade" data-cat="dress" style="--i:5">
+          <article class="pcard" id="p-fabric-rolls" data-name="Wool Fabric Rolls">
+            <button class="pcard__media" type="button" aria-label="View Wool Fabric Rolls larger">
+              <img src="fabric.webp" alt="Rolls of plain Kashmiri wool fabric in a designer's atelier" width="1408" height="768" loading="lazy" decoding="async" />
+              <span class="pcard__sheen" aria-hidden="true"></span>
+              <span class="pcard__view" aria-hidden="true">View +</span>
+            </button>
+            <div class="pcard__body">
+              <p class="pcard__cat">Dress Material</p>
+              <h3>Wool Fabric <em>Rolls</em></h3>
+              <p class="pcard__desc">Consistent rolls for designers and exporters.</p>
+              <ul class="chips"><li>Roll lengths</li><li>Export packing</li><li>Samples</li></ul>
+              <div class="pcard__acts">
+                <a class="btn btn--navy" href="https://wa.me/919419176883?text=Hello%20KGC%2C%20I%27m%20interested%20in%20Wool%20Fabric%20Rolls.%20Please%20share%20price%20and%20MOQ." target="_blank" rel="noopener">Enquire on WhatsApp</a>
+                <a class="tlink" href="#enquiry" data-product="Wool Fabric Rolls">Add to enquiry <span class="arr" aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </article>
+        </li>
+      </ul>
+      <p class="shop__hint" aria-hidden="true">Swipe for more →</p>
+    </div>
+
+    <div class="texture dark" aria-labelledby="texture-title">
+      <div class="texture__media">
+        <img src="p_weave_macro.webp" alt="Close-up of the even weave of camel superfine wool" width="1000" height="1241" loading="lazy" decoding="async" />
+      </div>
+      <div class="texture__text">
+        <p class="eyebrow fade">The hand</p>
+        <h2 id="texture-title" data-split>Feel the <em>difference</em>.</h2>
+        <p class="fade">Superfine fibre, an even weave and a soft, warm hand: the quality buyers notice the moment they touch it.</p>
+        <a class="btn btn--gold magnetic" href="https://wa.me/919419176883?text=Hello%20KGC%2C%20I%27d%20like%20to%20request%20a%20sample%20of%20your%20superfine%20wool." target="_blank" rel="noopener"><span class="roll"><span data-t="Request a sample">Request a sample</span></span></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title" hidden>
+    <button class="lb__btn lb__close" type="button" id="lbClose" aria-label="Close">×</button>
+    <button class="lb__btn lb__prev" type="button" id="lbPrev" aria-label="Previous product">←</button>
+    <button class="lb__btn lb__next" type="button" id="lbNext" aria-label="Next product">→</button>
+    <figure class="lb__fig"><img id="lbImg" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='5'/%3E" alt="" width="1000" height="1241" decoding="async" /></figure>
+    <div class="lb__info">
+      <p class="lb__count" id="lbCount"></p>
+      <p class="pcard__cat" id="lbCat"></p>
+      <h3 id="lb-title"></h3>
+      <p class="lb__desc" id="lbDesc"></p>
+      <ul class="chips" id="lbChips"></ul>
+      <a class="btn btn--gold" id="lbWa" href="https://wa.me/919419176883" target="_blank" rel="noopener">Enquire on WhatsApp</a>
     </div>
   </div>
 
@@ -646,42 +980,36 @@ p{margin:0 0 1.1em}
           <p class="fade">Plain superfine wool in three forms. Every size can be made to your specification on request.</p>
         </div>
 
-        <article class="panel" aria-labelledby="c1">
-          <div class="frame wipe" data-view>
-            <img data-px src="stack.webp" alt="A stack of plain superfine Kashmiri wool shawls folded in solid colours" width="1408" height="768" loading="lazy" decoding="async" />
-          </div>
+        <article class="panel fade" aria-labelledby="c1">
           <div class="panel__body">
             <span class="panel__num" aria-hidden="true">01</span>
             <h3 id="c1">Superfine Plain <em>Shawls</em></h3>
             <p>Featherlight, warm and quietly elegant. A clean canvas for embroidery, printing or wearing just as they are.</p>
             <dl class="size"><dt>Typical size</dt><dd>40 × 80 in (100 × 200 cm) · custom on request</dd></dl>
             <a class="tlink" href="#contact" data-product="Superfine Shawls"><span class="roll"><span data-t="Ask for price">Ask for price</span></span><span class="arr" aria-hidden="true">→</span></a>
+            <a class="tlink" href="#shop" data-show="shawls"><span class="roll"><span data-t="See shawls">See shawls</span></span><span class="arr" aria-hidden="true">↑</span></a>
           </div>
         </article>
 
-        <article class="panel" aria-labelledby="c2">
-          <div class="frame wipe" data-view>
-            <img data-px src="model.webp" alt="A woman wearing a camel superfine wool stole, walking through a Mughal garden in Kashmir in autumn" width="1264" height="848" loading="lazy" decoding="async" />
-          </div>
+        <article class="panel fade" aria-labelledby="c2">
           <div class="panel__body">
             <span class="panel__num" aria-hidden="true">02</span>
             <h3 id="c2">Superfine <em>Stoles</em></h3>
             <p>The everyday luxury: soft fringed stoles in solid colours, made for boutiques and designer labels.</p>
             <dl class="size"><dt>Typical size</dt><dd>28 × 80 in (70 × 200 cm) · custom on request</dd></dl>
             <a class="tlink" href="#contact" data-product="Stoles"><span class="roll"><span data-t="Ask for price">Ask for price</span></span><span class="arr" aria-hidden="true">→</span></a>
+            <a class="tlink" href="#shop" data-show="stoles"><span class="roll"><span data-t="See stoles">See stoles</span></span><span class="arr" aria-hidden="true">↑</span></a>
           </div>
         </article>
 
-        <article class="panel" aria-labelledby="c3">
-          <div class="frame wipe" data-view>
-            <img data-px src="fabric.webp" alt="Rolls of plain Kashmiri wool dress-material fabric in a designer's atelier" width="1408" height="768" loading="lazy" decoding="async" />
-          </div>
+        <article class="panel fade" aria-labelledby="c3">
           <div class="panel__body">
             <span class="panel__num" aria-hidden="true">03</span>
             <h3 id="c3">Dress-Material <em>Fabrics</em></h3>
             <p>Fine wool yardage with a beautiful hand and fall, for kurtas, coats, suits and couture.</p>
             <dl class="size"><dt>Sold by</dt><dd>The metre / roll · custom on request</dd></dl>
             <a class="tlink" href="#contact" data-product="Dress-Material Fabric"><span class="roll"><span data-t="Ask for price">Ask for price</span></span><span class="arr" aria-hidden="true">→</span></a>
+            <a class="tlink" href="#shop" data-show="dress"><span class="roll"><span data-t="See fabrics">See fabrics</span></span><span class="arr" aria-hidden="true">↑</span></a>
           </div>
         </article>
       </div>
@@ -822,7 +1150,7 @@ p{margin:0 0 1.1em}
           <div class="field"><input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name" /><label for="f-name">Name <i>*</i></label><span class="err" id="e-name" aria-live="polite"></span></div>
           <div class="field"><input id="f-company" name="company" type="text" autocomplete="organization" /><label for="f-company">Company / Boutique</label><span class="err"></span></div>
           <div class="field"><input id="f-city" name="city" type="text" autocomplete="address-level2" required aria-describedby="e-city" /><label for="f-city">Country / City <i>*</i></label><span class="err" id="e-city" aria-live="polite"></span></div>
-          <div class="field"><select id="f-product" name="product" required aria-describedby="e-product"><option value="" selected></option><option>Superfine Shawls</option><option>Stoles</option><option>Dress-Material Fabric</option><option>Mixed</option></select><label for="f-product">Product <i>*</i></label><span class="err" id="e-product" aria-live="polite"></span></div>
+          <div class="field"><select id="f-product" name="product" required aria-describedby="e-product"><option value="" selected></option><option>Superfine Shawls</option><option>Stoles</option><option>Dress-Material Fabric</option><option>Superfine Plain Shawl, Chinar Red</option><option>Superfine Plain Shawls, Assorted</option><option>Superfine Fringed Stoles</option><option>Signature Stole, Camel</option><option>Wool Fabric Rolls</option><option>Mixed</option></select><label for="f-product">Product <i>*</i></label><span class="err" id="e-product" aria-live="polite"></span></div>
           <div class="field field--full"><input id="f-qty" name="quantity" type="text" required aria-describedby="e-qty" /><label for="f-qty">Quantity (pieces or metres) <i>*</i></label><span class="err" id="e-qty" aria-live="polite"></span></div>
           <div class="field field--full"><textarea id="f-msg" name="message" rows="4"></textarea><label for="f-msg">Message, colours, timeline</label><span class="err"></span></div>
           <div class="form__actions">
@@ -845,6 +1173,7 @@ p{margin:0 0 1.1em}
       <div>
         <h3>Collections</h3>
         <ul>
+          <li><a href="#shop">The Collection</a></li>
           <li><a href="#collections">Superfine Shawls</a></li>
           <li><a href="#collections">Superfine Stoles</a></li>
           <li><a href="#collections">Dress-Material Fabrics</a></li>
@@ -886,15 +1215,20 @@ p{margin:0 0 1.1em}
 (function () {
   "use strict";
   var doc = document.documentElement;
-  doc.classList.add("js");
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  try {
+  var jsOn = doc.classList.contains("js");
+  var mq = function (q) { return !!(window.matchMedia && window.matchMedia(q).matches); };
+  var reduce = mq("(prefers-reduced-motion: reduce)");
+  var fine = mq("(hover: hover) and (pointer: fine)");
+  var mobile = mq("(max-width: 900px)") || mq("(hover: none)");
+  var rich = jsOn && !mobile && !reduce;
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
   var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
+  var safe = function (fn) { try { fn(); } catch (err) { if (window.console) console.warn("KGC:", err); } };
 
-  /* ---------- split text ---------- */
-  $$("[data-chars]").forEach(function (line, li) {
+  /* ---------- split text (desktop only) ---------- */
+  if (rich) $$("[data-chars]").forEach(function (line, li) {
     var text = line.textContent, i = 0;
     line.setAttribute("aria-hidden", "true");
     line.innerHTML = text.split(" ").map(function (word) {
@@ -920,41 +1254,47 @@ p{margin:0 0 1.1em}
     });
     el.innerHTML = out.join("");
   }
-  $$("[data-split]").forEach(splitWords);
+  if (rich) safe(function () { $$("[data-split]").forEach(splitWords); });
 
   /* ---------- reveal observer ---------- */
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-    });
-  }, { rootMargin: "0px 0px -12% 0px", threshold: 0.01 });
-  $$("[data-split], .fade, .wipe, .orn").forEach(function (el) { io.observe(el); });
+  var revealAll = function () { $$("[data-split], .fade, .wipe, .orn").forEach(function (el) { el.classList.add("in"); }); };
+  if (jsOn && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, mobile ? { rootMargin: "0px", threshold: 0 } : { rootMargin: "0px 0px -8% 0px", threshold: 0 });
+    $$("[data-split], .fade, .wipe, .orn").forEach(function (el) { io.observe(el); });
+  } else {
+    revealAll();
+  }
 
-  /* ---------- preloader ---------- */
+  /* ---------- preloader: once per session, at most 1.2s, never on phones ---------- */
   var loader = $("#loader"), countEl = $("#loaderCount"), finished = false;
   function reveal() {
     if (finished) return; finished = true;
-    loader.classList.add("out");
+    if (loader) loader.classList.add("out");
     document.body.classList.add("is-loaded");
-    setTimeout(function () { loader.classList.add("done"); }, reduce ? 50 : 1100);
+    if (loader) setTimeout(function () { loader.classList.add("done"); }, reduce ? 50 : 700);
   }
-  if (reduce) {
-    reveal();
+  if (!loader || reduce || mobile || doc.classList.contains("no-loader")) {
+    requestAnimationFrame(function () { requestAnimationFrame(reveal); });
   } else {
+    setTimeout(reveal, 1200);
     requestAnimationFrame(function () { loader.classList.add("go"); });
-    var t0 = performance.now(), DUR = 1600;
+    var t0 = performance.now(), DUR = 850;
     (function tick(now) {
       if (finished) return;
       var p = clamp((now - t0) / DUR, 0, 1), e = 1 - Math.pow(1 - p, 3);
       countEl.textContent = String(Math.round(e * 100)).padStart(3, "0");
-      if (p < 1) requestAnimationFrame(tick); else setTimeout(reveal, 180);
+      if (p < 1) requestAnimationFrame(tick); else setTimeout(reveal, 120);
     })(t0);
     $("#loaderSkip").addEventListener("click", reveal);
     document.addEventListener("keydown", function k(ev) { if (ev.key === "Escape") { reveal(); document.removeEventListener("keydown", k); } });
   }
 
   /* ---------- smooth scroll (vanilla inertia) ---------- */
-  var target = window.scrollY, current = window.scrollY, animating = false, smooth = fine && !reduce;
+  var target = window.scrollY, current = window.scrollY, animating = false, smooth = fine && !reduce && !mobile;
   function maxScroll() { return doc.scrollHeight - window.innerHeight; }
   function loop() {
     current += (target - current) * 0.1;
@@ -972,7 +1312,7 @@ p{margin:0 0 1.1em}
   if (smooth) {
     doc.classList.add("smooth");
     window.addEventListener("wheel", function (e) {
-      if (e.ctrlKey || document.body.classList.contains("menu-open")) return;
+      if (e.ctrlKey || document.body.classList.contains("menu-open") || document.body.classList.contains("lb-open")) return;
       e.preventDefault();
       var d = e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? window.innerHeight : 1);
       if (!animating) current = target = window.scrollY;
@@ -987,11 +1327,16 @@ p{margin:0 0 1.1em}
       if (!el) return;
       e.preventDefault();
       closeMenu();
-      var y = id === "#top" ? 0 : el.getBoundingClientRect().top + window.scrollY - (id === "#contact" ? 40 : 0);
+      var off = id === "#contact" ? 40 : id === "#enquiry" ? 110 : id === "#shop" ? 60 : 0;
+      var y = id === "#top" ? 0 : el.getBoundingClientRect().top + window.scrollY - off;
       scrollToY(y);
-      if (id !== "#top") { el.setAttribute("tabindex", "-1"); el.focus({ preventScroll: true }); }
       var prod = a.getAttribute("data-product");
-      if (prod) { var s = $("#f-product"); s.value = prod; s.dispatchEvent(new Event("change")); }
+      if (prod) {
+        var s = $("#f-product");
+        if (s) { s.value = prod; s.dispatchEvent(new Event("change")); s.focus({ preventScroll: true }); }
+      } else if (id !== "#top") { el.setAttribute("tabindex", "-1"); el.focus({ preventScroll: true }); }
+      var show = a.getAttribute("data-show");
+      if (show && window.__kgcFilter) window.__kgcFilter(show);
     });
   });
   $("#toTop").addEventListener("click", function () { scrollToY(0); });
@@ -1012,7 +1357,7 @@ p{margin:0 0 1.1em}
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMenu(); });
 
   /* ---------- cursor ---------- */
-  if (fine && !reduce) {
+  if (fine && !reduce && !mobile) {
     doc.classList.add("has-cursor");
     var dot = $(".cursor"), ring = $(".cursor-ring"), mx = -100, my = -100, rx = -100, ry = -100;
     window.addEventListener("mousemove", function (e) { mx = e.clientX; my = e.clientY; dot.style.transform = "translate(" + mx + "px," + my + "px)"; }, { passive: true });
@@ -1038,16 +1383,23 @@ p{margin:0 0 1.1em}
 
   /* ---------- collections pin ---------- */
   var coll = $("#collections"), track = $("#collTrack"), bar = $("#collBar"), pinned = false, travel = 0;
+  function unpin() {
+    pinned = false;
+    if (!coll) return;
+    coll.classList.remove("is-pinned");
+    coll.style.height = "";
+    if (track) track.style.transform = "";
+  }
   function setupPin() {
-    var want = window.innerWidth >= 1024 && !reduce;
-    coll.classList.toggle("is-pinned", want);
-    pinned = want;
-    if (want) {
+    try {
+      var want = !!(coll && track && bar) && window.innerWidth >= 1024 && fine && !reduce && !mobile;
+      if (!want) { unpin(); return; }
+      coll.classList.add("is-pinned");
       travel = Math.max(0, track.scrollWidth - window.innerWidth);
+      if (!travel || !isFinite(travel)) { unpin(); return; }
       coll.style.height = (travel + window.innerHeight) + "px";
-    } else {
-      coll.style.height = ""; track.style.transform = "";
-    }
+      pinned = true;
+    } catch (err) { unpin(); }
   }
 
   /* ---------- scroll-linked frame ---------- */
@@ -1059,7 +1411,7 @@ p{margin:0 0 1.1em}
     progress.style.transform = "scaleX(" + (y / Math.max(1, maxScroll())) + ")";
     nav.classList.toggle("scrolled", y > 40);
     wa.classList.toggle("show", y > hero.offsetHeight * 0.85);
-    if (!reduce) {
+    if (!reduce && !mobile) {
       pxEls.forEach(function (el) {
         var r = el.parentElement.getBoundingClientRect();
         if (r.bottom < 0 || r.top > vh) return;
@@ -1094,11 +1446,12 @@ p{margin:0 0 1.1em}
       stepEls.forEach(function (s, i) { s.classList.toggle("lit", sp >= (i + 0.2) / stepEls.length); });
     }
   }
-  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+  function safeFrame() { try { frame(); } catch (err) { ticking = false; unpin(); } }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(safeFrame); } }
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", function () { setupPin(); onScroll(); });
   window.addEventListener("load", function () { setupPin(); onScroll(); });
-  setupPin(); frame();
+  setupPin(); safeFrame();
 
   /* ---------- swatches ---------- */
   $$(".sw").forEach(function (b) {
@@ -1161,6 +1514,165 @@ p{margin:0 0 1.1em}
     window.location.href = "mailto:kayson507@gmail.com?subject=" + encodeURIComponent("Wholesale enquiry: " + d.product + " (" + d.name + ")") + "&body=" + encodeURIComponent(d.text);
   });
 
+  /* ---------- the collection: filter, tilt, lightbox ---------- */
+  safe(function () {
+    var grid = $("#pgrid"), filterBar = $("#filters");
+    if (!grid) return;
+    var cells = $$(".pcell", grid), pills = filterBar ? $$(".fpill", filterBar) : [];
+    var canAnim = !reduce && typeof Element.prototype.animate === "function";
+    var EASE = "cubic-bezier(.22,1,.36,1)";
+    var activeCat = "all", pending = [], seq = 0;
+    function shown() { return cells.filter(function (c) { return !c.classList.contains("is-out"); }); }
+    function stopPending() { pending.forEach(function (a) { try { a.cancel(); } catch (e) {} }); pending = []; }
+
+    function applyFilter(cat) {
+      if (!cat) return;
+      if (cat === activeCat) {
+        /* pressing the active pill again brings the set back into view */
+        cells.forEach(function (c) { c.classList.add("in"); });
+        grid.scrollLeft = 0;
+        if (grid.getBoundingClientRect().top < 0 || grid.getBoundingClientRect().top > window.innerHeight * 0.6) {
+          grid.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+        }
+        if (canAnim) shown().forEach(function (c, i) {
+          c.animate([{ opacity: 0.4, transform: "scale(.97)" }, { opacity: 1, transform: "none" }], { duration: 480, delay: i * 50, easing: EASE, fill: "backwards" });
+        });
+        return;
+      }
+      activeCat = cat;
+      var token = ++seq;
+      pills.forEach(function (p) { p.setAttribute("aria-pressed", String(p.getAttribute("data-filter") === cat)); });
+      var match = function (c) { return cat === "all" || c.getAttribute("data-cat") === cat; };
+      cells.forEach(function (c) { c.classList.add("in"); });
+      stopPending();
+      if (!canAnim) { cells.forEach(function (c) { c.classList.toggle("is-out", !match(c)); }); grid.scrollLeft = 0; return; }
+      var before = shown().map(function (c) { return { el: c, r: c.getBoundingClientRect() }; });
+      var leaving = shown().filter(function (c) { return !match(c); });
+      leaving.forEach(function (c) {
+        pending.push(c.animate([{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "scale(.94)" }], { duration: 220, easing: "ease-in", fill: "forwards" }));
+      });
+      var settle = function () {
+        if (token !== seq) return;
+        stopPending();
+        cells.forEach(function (c) { c.classList.toggle("is-out", !match(c)); });
+        grid.scrollLeft = 0;
+        shown().forEach(function (c, i) {
+          var f = null;
+          before.forEach(function (b) { if (b.el === c) f = b.r; });
+          if (f) {
+            var l = c.getBoundingClientRect(), dx = f.left - l.left, dy = f.top - l.top;
+            if (dx || dy) pending.push(c.animate([{ transform: "translate(" + dx + "px," + dy + "px)" }, { transform: "none" }], { duration: 600, easing: EASE }));
+          } else {
+            pending.push(c.animate([{ opacity: 0, transform: "translateY(18px) scale(.95)" }, { opacity: 1, transform: "none" }], { duration: 560, delay: i * 70, easing: EASE, fill: "backwards" }));
+          }
+        });
+      };
+      if (leaving.length) setTimeout(settle, 230); else settle();
+    }
+    window.__kgcFilter = applyFilter;
+    if (filterBar) {
+      filterBar.hidden = false;
+      pills.forEach(function (p) { p.addEventListener("click", function () { applyFilter(p.getAttribute("data-filter")); }); });
+    }
+
+    /* subtle 3D tilt, max 6 degrees, desktop pointers only */
+    if (fine && !reduce && !mobile) {
+      $$(".pcard", grid).forEach(function (card) {
+        var raf = 0;
+        card.addEventListener("mousemove", function (e) {
+          var r = card.getBoundingClientRect();
+          var px = clamp((e.clientX - r.left) / r.width - 0.5, -0.5, 0.5), py = clamp((e.clientY - r.top) / r.height - 0.5, -0.5, 0.5);
+          card.classList.add("is-tilting");
+          cancelAnimationFrame(raf);
+          raf = requestAnimationFrame(function () {
+            card.style.transform = "perspective(1100px) rotateX(" + (-py * 12).toFixed(2) + "deg) rotateY(" + (px * 12).toFixed(2) + "deg) translateY(-4px)";
+          });
+        });
+        card.addEventListener("mouseleave", function () {
+          cancelAnimationFrame(raf);
+          card.classList.remove("is-tilting");
+          card.style.transform = "";
+        });
+      });
+    }
+
+    /* lightbox */
+    var lb = $("#lightbox");
+    if (!lb) return;
+    var lbImg = $("#lbImg"), lbTitle = $("#lb-title"), lbCat = $("#lbCat"), lbDesc = $("#lbDesc"), lbChips = $("#lbChips"), lbWa = $("#lbWa"), lbCount = $("#lbCount");
+    var list = [], idx = 0, lastFocus = null, isOpen = false, closeTimer = 0;
+    var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+    function render() {
+      var card = list[idx]; if (!card) return;
+      var img = $(".pcard__media img", card);
+      lb.classList.remove("is-in");
+      void lb.offsetWidth;
+      lbImg.setAttribute("src", img.currentSrc || img.getAttribute("src"));
+      lbImg.setAttribute("alt", img.getAttribute("alt") || "");
+      lbImg.setAttribute("width", img.getAttribute("width"));
+      lbImg.setAttribute("height", img.getAttribute("height"));
+      lbCat.textContent = $(".pcard__cat", card).textContent;
+      lbTitle.innerHTML = $("h3", card).innerHTML;
+      lbDesc.textContent = $(".pcard__desc", card).textContent;
+      lbChips.innerHTML = $(".chips", card).innerHTML;
+      lbWa.setAttribute("href", $(".pcard__acts .btn", card).getAttribute("href"));
+      lbCount.textContent = pad(idx + 1) + " / " + pad(list.length);
+      lb.scrollTop = 0;
+      requestAnimationFrame(function () { lb.classList.add("is-in"); });
+    }
+    function go(step) { if (!list.length) return; idx = (idx + step + list.length) % list.length; render(); }
+    function open(card) {
+      list = shown().map(function (c) { return $(".pcard", c); });
+      idx = Math.max(0, list.indexOf(card));
+      lastFocus = document.activeElement;
+      clearTimeout(closeTimer);
+      lb.hidden = false;
+      isOpen = true;
+      document.body.classList.add("lb-open");
+      render();
+      requestAnimationFrame(function () { lb.classList.add("is-open"); });
+      $("#lbClose").focus({ preventScroll: true });
+    }
+    function close() {
+      if (!isOpen) return;
+      isOpen = false;
+      lb.classList.remove("is-open", "is-in");
+      document.body.classList.remove("lb-open");
+      closeTimer = setTimeout(function () { lb.hidden = true; }, reduce ? 0 : 420);
+      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    }
+    $$(".pcard__media", grid).forEach(function (m) {
+      m.setAttribute("data-view", "");
+      m.addEventListener("click", function () { open(m.closest(".pcard")); });
+    });
+    $("#lbClose").addEventListener("click", close);
+    $("#lbPrev").addEventListener("click", function () { go(-1); });
+    $("#lbNext").addEventListener("click", function () { go(1); });
+    lb.addEventListener("click", function (e) { if (e.target === lb) close(); });
+    document.addEventListener("keydown", function (e) {
+      if (!isOpen) return;
+      if (e.key === "Escape") { e.preventDefault(); close(); }
+      else if (e.key === "ArrowRight") go(1);
+      else if (e.key === "ArrowLeft") go(-1);
+      else if (e.key === "Tab") {
+        var f = $$("button, a[href]", lb), first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+    var sx = 0, sy = 0, tracking = false;
+    lb.addEventListener("touchstart", function (e) {
+      if (e.touches.length !== 1) { tracking = false; return; }
+      tracking = true; sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+    }, { passive: true });
+    lb.addEventListener("touchend", function (e) {
+      if (!tracking) return; tracking = false;
+      var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.2) go(dx < 0 ? 1 : -1);
+      else if (dy > 90 && Math.abs(dy) > Math.abs(dx) && lb.scrollTop <= 0) close();
+    }, { passive: true });
+  });
+
   /* ---------- chinar leaves ---------- */
   var cv = $("#leaves");
   if (cv && cv.getContext && !reduce) {
@@ -1193,6 +1705,16 @@ p{margin:0 0 1.1em}
     }).observe(hero);
     document.addEventListener("visibilitychange", function () { if (document.hidden) running = false; else if (hero.getBoundingClientRect().bottom > 0 && !running) { running = true; requestAnimationFrame(draw); } });
     window.addEventListener("resize", size);
+  }
+  } catch (err) {
+    /* one error must never leave the page hidden */
+    doc.classList.remove("js");
+    try {
+      document.body.classList.add("is-loaded");
+      var ld = document.getElementById("loader");
+      if (ld) ld.classList.add("done");
+    } catch (e2) {}
+    if (window.console) console.warn("KGC:", err);
   }
 })();
 </script>
